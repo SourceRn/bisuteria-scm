@@ -3,6 +3,7 @@ import Layout from "../components/layout/Layout";
 import { supabase } from "../services/supabase";
 import { getProductos, getProveedores, crearProducto, actualizarProducto, eliminarProducto } from "../services/api";
 import "./Productos.css";
+import { useAuth } from "../context/AuthContext";
 
 const ESTRATEGIAS = ["PUSH", "PULL"];
 
@@ -26,6 +27,9 @@ export default function Productos() {
 
   const [archivoImagen, setArchivoImagen] = useState(null);
   const [subiendoImagen, setSubiendoImagen] = useState(false);
+
+  const { perfil } = useAuth();
+  const soloLectura = perfil?.rol === "ventas";
 
   function cargar() {
     setCargando(true);
@@ -149,9 +153,11 @@ export default function Productos() {
           <input type="checkbox" checked={stockBajo} onChange={(e) => setStockBajo(e.target.checked)} />
           Solo stock bajo
         </label>
-        <button className="productos__new-btn" onClick={() => setMostrarForm((v) => !v)}>
-          {mostrarForm ? "Cancelar" : "+ Nuevo producto"}
-        </button>
+        {!soloLectura && (
+          <button className="productos__new-btn" onClick={() => setMostrarForm((v) => !v)}>
+            {mostrarForm ? "Cancelar" : "+ Nuevo producto"}
+          </button>
+        )}
       </div>
 
       {mostrarForm && (
@@ -263,16 +269,26 @@ export default function Productos() {
                   <td><span className={`estrategia-badge estrategia-badge--${p.estrategia_logistica.toLowerCase()}`}>{p.estrategia_logistica}</span></td>
                   <td>{p.proveedor_nombre || "—"}</td>
                   <td>
-                    <button className="productos__edit-btn"
-                    onClick={() => setEditando({
-                      ...p,
-                      proveedor_id: p.proveedor_id || "",
-                      descripcion: p.descripcion || "",
-                      categoria: p.categoria || "",
-                    })}>
-                      Editar
-                    </button>
-                    <button className="productos__delete-btn" onClick={() => handleEliminar(p)}>Eliminar</button>
+                    {!soloLectura && (
+                      <>
+                        <button
+                          className="productos__edit-btn"
+                          onClick={() =>
+                            setEditando({
+                              ...p,
+                              proveedor_id: p.proveedor_id || "",
+                              descripcion: p.descripcion || "",
+                              categoria: p.categoria || "",
+                            })
+                          }
+                        >
+                          Editar
+                        </button>
+                        <button className="productos__delete-btn" onClick={() => handleEliminar(p)}>
+                          Eliminar
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}

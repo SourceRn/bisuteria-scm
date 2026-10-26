@@ -67,3 +67,5 @@ export const actualizarNivelScm = (datos) => request("/scm/nivel", { method: "PU
 export const getReportesScm = () => request("/scm/reportes");
 
 export const getNotificacionesScm = () => request("/scm/notificaciones");
+
+export const getUsuarioActual = () => request("/usuarios/me");

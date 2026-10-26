@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { IconX } from "@tabler/icons-react";
 import "./Sidebar.css";
+import { useAuth } from "../../context/AuthContext";
 
 const LINKS = [
   { to: "/", label: "Dashboard", end: true },
@@ -13,6 +14,9 @@ const LINKS = [
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
+  const { perfil } = useAuth();
+  const links = perfil?.rol === "ventas" ? LINKS.filter((l) => l.to === "/productos") : LINKS;
+
   return (
     <>
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
@@ -26,7 +30,7 @@ export default function Sidebar({ isOpen, onClose }) {
         </div>
 
         <nav className="sidebar__nav">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
