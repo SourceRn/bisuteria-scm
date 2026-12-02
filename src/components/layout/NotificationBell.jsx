@@ -4,7 +4,7 @@ import { IconBell, IconAlertTriangle, IconClipboardList, IconBolt } from "@table
 import { getNotificacionesScm } from "../../services/api";
 import "./NotificationBell.css";
 
-const POLL_MS = 60000; // refresca cada minuto
+const POLL_MS = 15000; // antes 60000
 
 export default function NotificationBell() {
   const navigate = useNavigate();
