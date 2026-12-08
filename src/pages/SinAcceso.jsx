@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import "./Login.css";
 
 const ERP_URL = import.meta.env.VITE_ERP_URL || "http://localhost:5177";
-const ETIQUETAS = { admin: "Administrador", ventas: "Ventas", logistica: "Logística" };
+const ETIQUETAS = { admin: "Administrador", ventas: "Ventas", logistica: "Logística", soporte: "Soporte" };
 
 export default function SinAcceso() {
   const { perfil, logout } = useAuth();
